@@ -1,0 +1,164 @@
+{
+	"source": "Poly Haven (CC0)",
+	"layers": [
+		{
+			"name": "cracked_concrete_wall",
+			"title": "Cracked Concrete Wall",
+			"authors": [
+				"Dimitrios Savva",
+				"Rico Cilliers"
+			],
+			"size": [
+				1,
+				1
+			]
+		},
+		{
+			"name": "beige_wall_001",
+			"title": "Beige Wall 001",
+			"authors": [
+				"Dimitrios Savva",
+				"Rico Cilliers"
+			],
+			"size": [
+				3,
+				3.000000238418579
+			]
+		},
+		{
+			"name": "concrete_wall_003",
+			"title": "Concrete Wall 003",
+			"authors": [
+				"Dimitrios Savva",
+				"Rico Cilliers"
+			],
+			"size": [
+				3,
+				3.000000238418579
+			]
+		},
+		{
+			"name": "worn_plaster_wall",
+			"title": "Worn Plaster Wall",
+			"authors": [
+				"Dimitrios Savva"
+			],
+			"size": [
+				1.8000000715255737,
+				1.8000000715255737
+			]
+		},
+		{
+			"name": "large_sandstone_blocks",
+			"title": "Large Sandstone Blocks",
+			"authors": [
+				"Rob Tuytel"
+			],
+			"size": [
+				3,
+				3.000000238418579
+			]
+		},
+		{
+			"name": "worn_cracked_plaster",
+			"title": "Worn Cracked Plaster",
+			"authors": [
+				"Amal Kumar"
+			],
+			"size": [
+				1.7999999523162842,
+				1.7999999523162842
+			]
+		},
+		{
+			"name": "asphalt_02",
+			"title": "Asphalt 02",
+			"authors": [
+				"Rob Tuytel"
+			],
+			"size": [
+				3.000000238418579,
+				3
+			]
+		},
+		{
+			"name": "concrete_pavement",
+			"title": "Concrete Pavement",
+			"authors": [
+				"Charlotte Baglioni"
+			],
+			"size": [
+				1.8000000715255737,
+				1.8000000715255737
+			]
+		},
+		{
+			"name": "concrete_floor_worn_001",
+			"title": "Concrete Floor Worn 001",
+			"authors": [
+				"Dimitrios Savva",
+				"Rico Cilliers"
+			],
+			"size": [
+				3,
+				3.000000238418579
+			]
+		},
+		{
+			"name": "concrete_debris",
+			"title": "Concrete Debris",
+			"authors": [
+				"Amal Kumar"
+			],
+			"size": [
+				2,
+				2
+			]
+		},
+		{
+			"name": "rusty_metal_02",
+			"title": "Rusty Metal 02",
+			"authors": [
+				"Rob Tuytel"
+			],
+			"size": [
+				1,
+				1
+			]
+		},
+		{
+			"name": "gravelly_sand",
+			"title": "Gravelly Sand",
+			"authors": [
+				"Dario Barresi"
+			],
+			"size": [
+				2.4800000190734863,
+				2.4800000190734863
+			]
+		},
+		{
+			"name": "rebar_reinforced_concrete",
+			"title": "Rebar Reinforced Concrete",
+			"authors": [
+				"Amal Kumar"
+			],
+			"size": [
+				2,
+				2
+			]
+		},
+		{
+			"name": "painted_concrete",
+			"title": "Painted Concrete",
+			"authors": [
+				"Dario Barresi",
+				"Dimitrios Savva"
+			],
+			"size": [
+				2,
+				2
+			]
+		}
+	]
+}

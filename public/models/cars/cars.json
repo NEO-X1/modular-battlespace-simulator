@@ -1,0 +1,48 @@
+{
+	"vertexFloats": 10,
+	"vertexCount": 52986,
+	"indexCount": 314994,
+	"indexByteOffset": 2119440,
+	"models": [
+		{
+			"name": "hilux",
+			"kinds": [
+				"pickup",
+				"technical"
+			],
+			"vertexStart": 0,
+			"vertexCount": 22442,
+			"indexStart": 0,
+			"indexCount": 135000,
+			"size": [
+				5.260000228881836,
+				1.8276405334472656,
+				2.440298557281494
+			],
+			"axles": [
+				1.6099274158477783,
+				-1.283206582069397
+			]
+		},
+		{
+			"name": "hilux_old",
+			"kinds": [
+				"pickup",
+				"technical"
+			],
+			"vertexStart": 22442,
+			"vertexCount": 30544,
+			"indexStart": 135000,
+			"indexCount": 179994,
+			"size": [
+				4.699999809265137,
+				1.683822512626648,
+				1.7673527002334595
+			],
+			"axles": [
+				1.7514500617980957,
+				-1.106415033340454
+			]
+		}
+	]
+}

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modular Battlespace Simulator (MBS)</title>
+<link rel="icon" href="/menu/insignia.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=B612+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/src/ui.css">
+<link rel="stylesheet" href="/src/station.css">
+<link rel="stylesheet" href="/src/menu.css">
+</head>
+<body>
+<div id="app">
+  <!-- the Apache's front seat: the TEDAC (its screen is #view, the bezel keys around it), the radio as subtitles -->
+  <div id="cockpit" hidden>
+    <div id="deck">
+      <div id="shell"></div>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <defs>
+          <!-- Glazing in the top 260 pixels of the 1672-wide cockpit plate. -->
+          <clipPath id="canopy" clipPathUnits="objectBoundingBox">
+            <path transform="scale(.0005980861 .003846154)" d="
+              M0 0 H10 L90 162 L43 224 L0 208 Z
+              M95 0 H112 L193 146 L179 150 L149 114 L157 108 L155 101 L140 105 Z
+              M268 0 H383 L369 85 L364 88 L363 105 L360 135 L335 132 Z
+              M399 0 H403 L388 88 L384 86 Z M429 0 H433 L422 56 Z
+              M455 0 H1220 L1254 148 L1214 137 L1206 151
+              Q1040 127 814 132 Q536 130 467 151 L459 132 L438 134 L430 121 L436 117 L435 106 L428 102 Z
+              M1275 0 H1280 L1293 69 L1287 47 L1284 46 Z
+              M1297 0 H1386 L1331 134 L1327 136 Z
+              M1553 0 H1672 V211 L1618 236 Q1557 184 1469 152 Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <canvas id="windshield" width="1672" height="260" aria-hidden="true"></canvas>
+      <div id="instruments">
+        <svg id="attitude" viewBox="-38 -38 76 76" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyEarth" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#192e4c"/>
+              <stop offset=".5" stop-color="#7da3c8"/>
+              <stop offset=".5" stop-color="#987350"/>
+              <stop offset="1" stop-color="#422d21"/>
+            </linearGradient>
+            <radialGradient id="dialGlass" cx=".47" cy=".52" r=".54">
+              <stop stop-color="#ccd8ed" stop-opacity=".06"/>
+              <stop offset=".66" stop-color="#091016" stop-opacity="0"/>
+              <stop offset=".93" stop-color="#050606" stop-opacity=".48"/>
+              <stop offset="1" stop-color="#060606" stop-opacity=".95"/>
+            </radialGradient>
+          </defs>
+          <g id="attitudeHorizon">
+            <circle r="38" fill="url(#skyEarth)"/>
+            <path d="M-38 0H38 M-8 -24H8 M-16 -16H16 M-8 -8H8 M-8 8H8 M-16 16H16 M-8 24H8"
+                  fill="none" stroke="#f5f3dc" stroke-width="1.4"/>
+            <path d="M0 -37L-4 -29H4Z" fill="#fff8df"/>
+          </g>
+          <path d="M-35 0H-15V5 M15 5V0H35" fill="none" stroke="#211b13" stroke-width="5"/>
+          <path d="M-35 0H-15V5 M15 5V0H35" fill="none" stroke="#ffd47c" stroke-width="2.5"/>
+          <circle r="2.6" fill="#ffd47c" stroke="#211b13" stroke-width="1.3"/>
+          <circle r="38" fill="url(#dialGlass)" stroke="#161613" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+    <img id="tedacImg" alt="" draggable="false">
+    <div id="tedacKeys"></div>
+    <div id="radio" aria-live="polite"></div>
+    <button id="exitFocus" type="button" hidden aria-keyshortcuts="Z" title="Return to the Apache cockpit (Z)">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 1V7H1M13 1V7H19M7 19V13H1M13 19V13H19"/></svg>
+      Exit full screen <kbd>Z</kbd>
+    </button>
+  </div>
+  <!-- the sensor video and its symbology: the whole window, or the TEDAC's screen -->
+  <div id="view">
+    <canvas id="hud" aria-hidden="true"></canvas>
+  </div>
+  <header id="stationHeader">
+    <svg viewBox="0 0 52 32" aria-hidden="true"><path d="M26 0Q28 0 28 9L51 13V16L28 14 27 24 35 28V30L26 28 17 30V28L25 24 24 14 1 16V13L24 9Q24 0 26 0Z"/></svg>
+    <strong>MQ-9A</strong><span class="stationDivider"></span><b>REAPER 41</b>
+    <span id="stationArea"></span><span id="linkStatus">DOWNLINK</span>
+    <span id="stationWeather"></span>
+    <time id="stationClock"></time>
+    <button id="recordFeed" type="button" aria-pressed="false" title="Record sensor video locally, without audio">REC</button>
+    <button id="reviewFeed" type="button" disabled>REVIEW</button>
+    <button type="button" id="expandVideo" title="Expand video (Z)">FULL VIDEO &nbsp; Z</button>
+  </header>
+  <div id="railGrip" tabindex="0" role="separator" aria-label="Resize station panels" aria-orientation="vertical" title="Drag to resize, double-click to reset"></div>
+  <span id="captureFlag">● REC</span>
+  <dialog id="replay">
+    <header><strong id="replayTitle">Mission replay</strong><button id="closeReplay" type="button">Close &nbsp; Esc</button></header>
+    <video id="replayVideo" controls playsinline></video>
+    <nav id="moments" aria-label="Replay highlights"></nav>
+    <footer><span id="replayNote"></span><a id="saveFeed" download="mission.webm">Save WebM</a></footer>
+  </dialog>
+  <aside id="stationRail" aria-label="Ground station">
+    <section class="orbitPanel">
+      <div class="stationLine"><strong>Flight path</strong>
+        <label class="mapDial" title="Map brightness · drag across, scroll or use arrow keys">BRT
+          <input type="range" id="chartBright" min="50" max="150" value="100" aria-label="Map brightness">
+          <i aria-hidden="true"></i>
+        </label>
+        <button id="orientation" type="button" aria-pressed="false" title="Toggle north up and heading up">NORTH UP</button>
+      </div>
+      <canvas id="orbitPlot" width="580" height="360" aria-label="Aircraft orbit over the city"></canvas>
+      <div class="flightStats">
+        <span>ALT FT<b id="stationAlt"></b></span><span>GS KT<b id="stationSpeed"></b></span><span>HDG °<b id="stationHdg"></b></span>
+      </div>
+    </section>
+    <section class="imagePanel">
+      <div class="stationLine"><strong id="imageTitle">IR picture</strong><button type="button" id="resetPicture" title="Reset picture (G)">RESET</button></div>
+      <label>LEVEL<input id="stationLevel" type="range" min="-50" max="50" step="1" value="0"><output id="levelText">0</output></label>
+      <label>GAIN<input id="stationGain" type="range" min="40" max="400" step="1" value="100"><output id="gainText">1.00</output></label>
+      <label>BRT<input id="stationBright" type="range" min="55" max="145" step="1" value="100"><output id="brightText">100%</output></label>
+      <div class="stationLine"><span>HUD COLOR</span><button type="button" id="hudColor" title="Cycle symbology color (H)">WHITE</button></div>
+    </section>
+    <div id="stationTask"></div>
+    <section class="messagePanel">
+      <div class="stationLine"><strong>Radio log</strong><span id="stationRx"></span><i id="stationMeter" aria-hidden="true"></i><button type="button" id="stationMute" title="Toggle station audio" aria-pressed="false">MUTE</button></div>
+      <div id="stationMessages" role="log" aria-label="Radio messages"></div>
+    </section>
+  </aside>
+  <button id="restoreStation" type="button" title="Return to ground station (Z)">STATION &nbsp; Z</button>
+
+  <aside id="dispatch" hidden aria-label="Mission updates">
+    <div class="dispatchHead"><strong id="dispatchTitle"></strong><span id="dispatchStatus"></span></div>
+    <div id="codes" hidden>
+      <div>CLINIC <span id="wanted"></span></div>
+      <div><b id="station"></b><span id="received"></span></div>
+    </div>
+    <div id="dispatchHint"></div>
+    <progress id="dispatchProgress" max="1" value="0" aria-label="Assignment progress"></progress>
+    <button id="dispatchAction" type="button" hidden></button>
+  </aside>
+  <div id="controls">
+    <div class="row1">
+      <button id="bMenu" class="b sm" type="button" aria-label="Pause menu"><span class="v">MENU</span></button>
+      <button id="bFire" class="fire" type="button" aria-label="Release weapon"><span id="fireLbl">FIRE</span><small id="fireSub">AGM-114</small></button>
+    </div>
+    <div class="bar">
+      <button id="bMode" class="b" type="button" aria-label="Infrared or daylight TV"><span class="k">SENSOR</span><span class="v" id="vMode">IR</span></button>
+      <button id="bWpn" class="b" type="button" aria-label="Select weapon"><span class="k">WPN</span><span class="v" id="vWpn">HF 4</span></button>
+      <button id="bOut" class="b" type="button" aria-label="Zoom out"><span class="k">FOV</span><span class="v">WIDE</span></button>
+      <button id="bIn" class="b" type="button" aria-label="Zoom in"><span class="k">FOV</span><span class="v">NARR</span></button>
+      <button id="bTrk" class="b" type="button" aria-pressed="false" aria-label="Track the vehicle under the crosshair"><span class="k">MODE</span><span class="v" id="vTrk">TRK</span></button>
+      <button id="bCue" class="b" type="button" aria-label="Slew to the active markpoint"><span class="k">SLEW</span><span class="v">CUE</span></button>
+      <button id="bPol" class="b" type="button" aria-label="Toggle white hot or black hot"><span class="k">POL</span><span class="v" id="vPol">WHT</span></button>
+    </div>
+    <button id="bComms" type="button" class="b" hidden title="Request permission to engage (V)"><span class="k">RADIO · V</span><span class="v">ASK</span></button>
+    <button id="bFocus" type="button" class="b" hidden title="Toggle the center display size (Z)"><span class="k">VIEW · Z</span><span class="v">ZOOM</span></button>
+  </div>
+
+  <dialog id="brief" class="ov" aria-labelledby="menuTitle">
+    <div class="planner">
+      <header class="plannerHead">
+        <img class="mbsLogo" src="/menu/mbs.svg" alt="Modular Battlespace Simulator (MBS)" width="800" height="144">
+        <h1 id="menuTitle">Mission setup</h1>
+        <div class="flightOptions">
+          <label>Weather <select id="weatherMode"></select></label>
+          <label title="Record sensor video and game audio on this device. Up to 128 MiB."><input type="checkbox" id="autoReplay"> Record replay</label>
+        </div>
+        <time id="utcClock"></time>
+        <button type="button" class="aux" id="openControls">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M4 9h2m2 0h2m2 0h2m2 0h3M4 12h3m2 0h2m2 0h2m2 0h3M8 15h8"/></svg>
+          Controls
+        </button>
+      </header>
+      <div class="configuration">
+        <section class="scenarioList">
+          <h2 class="menuLabel">Scenario <span id="scenarioCount"></span></h2>
+          <div id="selScenario" class="choices" role="group" aria-label="Scenario"></div>
+        </section>
+        <section class="location">
+          <h2 class="menuLabel">City <span id="cityCount"></span></h2>
+          <div class="cityMap" aria-hidden="true">
+            <canvas id="mapPreview"></canvas>
+            <div class="compass">N<svg viewBox="0 0 22 26"><path d="M11 1 2 24l9-6 9 6z" fill="none" stroke="currentColor"/><path d="M11 1 2 24l9-6z" fill="currentColor"/></svg></div>
+            <div class="mapCentre"><i></i></div>
+            <strong class="cityCaption" id="cityName"></strong>
+            <small>© OpenStreetMap contributors</small>
+          </div>
+          <div id="selTheatre" class="choices" role="group" aria-label="City"></div>
+        </section>
+        <section class="flight">
+          <h2 class="menuLabel">Aircraft</h2>
+          <div id="selAircraft" class="choices" role="group" aria-label="Aircraft"></div>
+          <h2 class="menuLabel">Time of day <span id="localTime"></span></h2>
+          <div id="times" class="choices" role="group" aria-label="Time of day">
+            <button type="button" data-time="night" aria-pressed="true">Night</button>
+            <button type="button" data-time="dawn" aria-pressed="false">Dawn</button>
+            <button type="button" data-time="day" aria-pressed="false">Day</button>
+            <button type="button" data-time="dusk" aria-pressed="false">Dusk</button>
+          </div>
+        </section>
+      </div>
+      <footer class="launch">
+        <div class="missionCopy" aria-live="polite">
+          <div class="missionHeading">
+            <h2 id="missionTitle"></h2>
+            <button type="button" class="aux" id="openBriefing">Full briefing
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+            </button>
+          </div>
+          <p class="lede" id="bLede"></p>
+        </div>
+        <div class="launchAction">
+          <div id="selectedFlight"></div>
+          <div class="loadst"><span id="loadText" role="status">Loading</span><span id="loadPct">0%</span></div>
+          <div class="loadbar"><div id="loadFill"></div></div>
+          <p class="err" id="err" hidden></p>
+          <button id="bStart" class="primary" type="button" disabled>Begin sortie</button>
+        </div>
+      </footer>
+    </div>
+    <dialog id="missionInfo" aria-labelledby="bTitle">
+      <form method="dialog"><button aria-label="Close briefing">×</button></form>
+      <div class="eyebrow" id="bEye"></div>
+      <h2 id="bTitle"></h2>
+      <p class="note" id="bAcft"></p>
+      <div class="sec">TASKING</div>
+      <div class="times" id="sortie">
+        <button type="button" data-sortie="vehicles" aria-pressed="true">VEHICLES</button>
+        <button type="button" data-sortie="people" aria-pressed="false">PEOPLE</button>
+      </div>
+      <ol class="tasks" id="tasks"></ol>
+      <p id="bBonus" class="note" hidden></p>
+      <div class="load" id="bLoad">LOADOUT <span>4× AGM-114R Hellfire</span><span>2× GBU-12 Paveway II</span></div>
+      <p class="roe" id="bRoe"><b>ROE</b>Civilians on foot and in traffic share the streets and have no markpoint.</p>
+    </dialog>
+    <dialog id="controlInfo" aria-labelledby="controlTitle">
+        <form method="dialog"><button aria-label="Close controls">×</button></form>
+        <h2 id="controlTitle">Controls</h2>
+        <dl>
+          <dt>Drag</dt><dd>Slew the sensor</dd>
+          <dt>Click a vehicle</dt><dd id="clickHelp">Lock on and track it, even while it drives</dd>
+          <dt>Click the ground</dt><dd>Slew to that point</dd>
+          <dt>Scroll</dt><dd>Switch one zoom stage at a time</dd>
+          <dt>CUE · C</dt><dd id="cueHelp">Slew to the active markpoint</dd>
+          <dt>J</dt><dd>Use the shortcut shown on the dispatch panel</dd>
+          <dt>TRK · T</dt><dd id="trackHelp">Lock onto the vehicle under the crosshair</dd>
+          <dt id="actionKey">FIRE · Space</dt><dd id="actionHelp">Release weapon</dd>
+          <dt>WASD · arrows</dt><dd>Slew (keyboard)</dd>
+          <dt>Q · E</dt><dd>Wider · narrower field of view</dd>
+          <dt class="storesKey">Tab · 1 · 2 · 3</dt><dd class="storesKey">Weapon</dd>
+          <dt class="apacheStores">R · B</dt><dd class="apacheStores">Apache turn · gun burst limit</dd>
+          <dt id="radioKey">V · Z</dt><dd id="radioHelp">Apache radio request · enlarge or restore the center display</dd>
+          <dt class="apacheKeys">Hold I</dt><dd class="apacheKeys">Highlight interactive cockpit controls. Click a side display to change pages or scroll its knobs to adjust the picture.</dd>
+          <dt>M · P</dt><dd>Infrared / daylight TV · white / black hot</dd>
+          <dt>[ ] · - =</dt><dd>Level · gain (IR); G resets</dd>
+          <dt>H</dt><dd>Symbology colour: white · green · cyan</dd>
+          <dt>Esc</dt><dd>Pause</dd>
+        </dl>
+    </dialog>
+  </dialog>
+
+  <div id="pause" class="ov" hidden>
+    <div class="card narrow">
+      <div class="eyebrow">SORTIE PAUSED</div>
+      <h2 id="pTitle">REAPER 41 on station</h2>
+      <p id="apacheHelp" class="note" hidden>Hold I to see clickable controls. Click either side screen to change pages. Press V for a radio request or Z to enlarge the center display.</p>
+      <label id="volumeRow" hidden><span id="audioLabel">COCKPIT AUDIO</span> <input id="volume" type="range" min="0" max="100" value="70"><output id="level">70%</output></label>
+      <label id="radioDetail"><span>OTHER CREWS</span><input id="chatterVolume" type="range" min="0" max="100" value="30"><output id="chatterLevel">30%</output></label>
+      <label class="weatherRow">Weather <select id="pauseWeather"></select></label>
+      <div class="actions">
+        <button type="button" class="ghost" id="pauseRecord">Record replay</button>
+        <button type="button" class="ghost" id="pauseReview" disabled>Review</button>
+      </div>
+      <p id="recordNote" class="note">Local sensor video and game audio · 128 MiB limit</p>
+      <div class="sec">TIME</div>
+      <div class="times" id="times2">
+        <button type="button" data-time="night">NIGHT</button>
+        <button type="button" data-time="dawn">DAWN</button>
+        <button type="button" data-time="day">DAY</button>
+        <button type="button" data-time="dusk">DUSK</button>
+      </div>
+      <button id="windowMode" class="ghost" type="button" hidden aria-keyshortcuts="F11">Exit full screen · F11</button>
+      <button id="bBackMenu" class="ghost" type="button">Back to Menu</button>
+      <div class="actions">
+        <button id="bResume" class="primary" type="button">Resume</button>
+        <button id="bQuit" class="ghost" type="button">Quit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="debrief" class="ov" hidden>
+    <div class="card narrow">
+      <div class="eyebrow" id="dbEye">DEBRIEF</div>
+      <h2 id="dbTitle">All targets destroyed</h2>
+      <table class="db"><tbody id="dbBody"></tbody></table>
+      <div class="score"><span>SCORE</span><b id="dbScore">0</b></div>
+      <button id="bDebriefMenu" class="ghost" type="button">Back to Menu</button>
+      <div class="actions">
+        <button id="bAgain" class="primary" type="button">Fly again</button>
+        <button id="reviewEnd" class="ghost" type="button" hidden>Review video</button>
+        <button id="bWatch" class="ghost" type="button">Keep watching</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

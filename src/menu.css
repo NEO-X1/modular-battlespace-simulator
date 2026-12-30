@@ -1,0 +1,192 @@
+/* Mission planner. Keep its colours and type independent of the loaded cockpit. */
+#brief {
+  --gold:#ffc465;
+  --muted:#9aaeb6;
+  --line:#334249;
+  --gap:clamp(14px,2vw,36px);
+  --mono:Consolas,"B612 Mono",monospace;
+  --sans:"Segoe UI",system-ui,sans-serif;
+  position:fixed;
+  display:flex;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  padding:clamp(16px,4vh,56px) clamp(16px,4vw,84px);
+  border:0;
+  color:#edf3f4;
+  background:
+    linear-gradient(90deg,#a2dae705 1px,transparent 1px) center / 64px 64px,
+    linear-gradient(#a2dae705 1px,transparent 1px) center / 64px 64px,
+    radial-gradient(ellipse at 47% 15%,#182931,#0c1419 60%,#090f13);
+  font:15px/1.4 var(--sans);
+  overflow:auto;
+  align-items:safe center;
+}
+#brief:not([open]) {display:none}
+#brief::backdrop {background:#0c1419}
+#brief button {cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+#brief button:focus-visible {outline:2px solid white;outline-offset:3px}
+.planner {width:min(100%,1500px);margin:auto;display:grid;gap:clamp(18px,3.6vh,48px)}
+.plannerHead,.menuLabel,.missionHeading,.aux {display:flex;align-items:center}
+.plannerHead {gap:16px;border-bottom:1px solid var(--line);padding-bottom:clamp(14px,2.6vh,32px)}
+.mbsLogo {width:clamp(204px,19vw,296px);height:auto}
+#menuTitle {font:700 clamp(13px,1.15vw,18px)/1.6 var(--sans);text-transform:uppercase;letter-spacing:.095em;border-left:1px solid #53636b;padding-left:16px;white-space:nowrap}
+#utcClock {margin-left:auto;color:var(--muted);font:14px/1 var(--mono);letter-spacing:.09em}
+.flightOptions,.weatherRow,.flightOptions label {display:flex;align-items:center;gap:10px}
+.flightOptions,.weatherRow {margin-left:auto;gap:22px;color:#c6d4d9;font:600 13px var(--sans,system-ui)}
+.flightOptions input {accent-color:var(--gold);margin:0;width:16px;height:16px}
+.flightOptions label,.flightOptions input {cursor:pointer}
+.weatherRow {margin:0;justify-content:space-between}
+#weatherMode,#pauseWeather {background:#152027;color:#ffc465;border:1px solid #526169;padding:8px;border-radius:3px;cursor:pointer;font:600 13px system-ui}
+#pause button:disabled {opacity:.45;cursor:default}
+#recordNote {margin:0}
+#pause .card>* {flex-shrink:0}
+#moments {display:flex;gap:6px;overflow:auto;padding:10px 14px}
+#moments button {white-space:nowrap}
+#moments button:hover,#moments button[aria-current] {background:#314b51;color:#fff}
+#replay #replayVideo {max-height:calc(90dvh - 182px)}
+#replay footer a {white-space:nowrap}
+@media(max-width:1080px) {
+  #utcClock {display:none}
+  .plannerHead {flex-wrap:wrap}
+  .flightOptions {gap:14px}
+}
+@media(max-width:840px) {
+  #menuTitle {position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+  .flightOptions {order:1;width:100%;justify-content:space-between;font-size:12px;gap:6px}
+  .flightOptions label {gap:5px}
+  #weatherMode {font-size:12px;padding:6px 2px}
+}
+#brief .aux {gap:9px;border:1px solid #495960;border-radius:3px;background:#162228;color:#dae5e8;padding:11px 17px;font:600 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+#brief :is(.aux,.choices button):hover:not([aria-pressed="true"],[aria-disabled="true"]) {background:#22353e;color:#fff;border-color:#809ba5}
+.aux svg,.choices svg {width:23px;height:23px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.aux svg {width:19px;height:19px}
+.configuration,.launch {display:grid;grid-template-columns:1fr 1.75fr 1fr;gap:var(--gap)}
+.configuration {min-height:clamp(370px,54vh,610px)}
+.configuration section {display:flex;flex-direction:column;min-width:0}
+#brief .menuLabel {color:#c0cfd4;gap:10px;font:600 14px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:15px}
+.menuLabel::before {content:"";width:4px;height:13px;background:var(--gold)}
+.menuLabel span {margin-left:auto;font:12px/1 var(--mono);letter-spacing:.05em;color:var(--muted)}
+.choices {display:grid;gap:8px}
+.choices button {position:relative;border:1px solid var(--line);border-radius:3px;padding:0;background:#152027;color:#bacbd2;font:650 13px/1.2 var(--sans);letter-spacing:.035em;text-transform:uppercase}
+.choices button[aria-pressed="true"] {background:#302b21;border-color:#deaa53;color:var(--gold)}
+.choices button[aria-disabled="true"] {opacity:.38;cursor:not-allowed}
+#selScenario {flex:1;grid-template-rows:repeat(6,1fr)}
+#selScenario button {display:flex;gap:clamp(10px,1.05vw,20px);align-items:center;text-align:left;padding:0 clamp(10px,1vw,18px);font-size:clamp(12px,1.04vw,16px)}
+#selScenario button[aria-pressed="true"] {box-shadow:inset 4px 0 var(--gold);background:linear-gradient(90deg,#3e3423,#262621)}
+#selScenario svg {flex:none;width:clamp(22px,1.85vw,32px);height:auto;color:#8ba6af}
+#selScenario span {margin-left:auto;color:#82959e;font:12px var(--mono)}
+#selScenario button[aria-pressed="true"] :is(svg,span) {color:inherit}
+
+.cityMap {position:relative;isolation:isolate;overflow:hidden;flex:1;border:1px solid #455a61;background:#142329;border-radius:3px}
+.cityMap canvas,.cityMap::before,.cityMap::after {position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover}
+.cityMap::before,.cityMap::after {content:""}
+.cityMap::after {background:linear-gradient(0deg,#071116fa,#08151ac2 17%,transparent 45%),radial-gradient(ellipse at center,transparent 20%,#07111588 105%)}
+.cityMap::before {z-index:0;background:linear-gradient(90deg,#cbeeff18 1px,transparent 1px) center / 74px 74px,linear-gradient(#cbeeff18 1px,transparent 1px) center / 74px 74px}
+.cityMap:has(canvas[hidden]) .mapCentre {visibility:hidden}
+.compass {position:absolute;right:18px;top:15px;display:grid;gap:3px;font:bold 13px var(--mono);text-align:center;filter:drop-shadow(0 1px 2px #000)}
+.compass svg {width:20px}
+.cityCaption {position:absolute;bottom:20px;left:5%;text-shadow:0 1px 3px #000;font:700 clamp(20px,1.8vw,30px)/1.3 var(--sans);letter-spacing:.06em}
+.cityMap small {position:absolute;right:7px;bottom:4px;color:#9fb0b5;font:10px var(--sans)}
+.mapCentre,.mapCentre i,.mapCentre::before,.mapCentre::after {position:absolute;inset:0;margin:auto;border-radius:50%}
+.mapCentre {width:clamp(104px,10vw,170px);aspect-ratio:1;border:1px solid #ffd08291;background:#ffa9300c;box-shadow:0 0 0 20px #ffc05d08}
+.mapCentre::before,.mapCentre::after {content:"";width:56%;height:56%;border:1px dashed var(--gold)}
+.mapCentre::after {height:23%;width:23%;border:2px solid var(--gold);background:#312b2099}
+.mapCentre i {background:var(--gold);width:10px;height:10px;box-shadow:0 0 12px var(--gold);z-index:1}
+#selTheatre {display:flex;flex-wrap:wrap;margin-top:10px}
+#selTheatre button {flex:1 0 max(80px,calc(25% - 6px));height:clamp(39px,5.7vh,60px);font-size:clamp(12px,1vw,15px)}
+
+#selAircraft {flex:1;grid-template-rows:1fr 1fr;margin-bottom:clamp(15px,2.5vh,28px)}
+#selAircraft button {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10px 6%;overflow:hidden}
+#selAircraft button::after {content:"";position:absolute;right:12px;bottom:15px;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #53636b}
+#selAircraft button[aria-pressed="true"]::after {background:var(--gold);border:3px solid #302b21;box-shadow:0 0 0 1px var(--gold)}
+#selAircraft img {position:absolute;top:6%;width:88%;height:calc(94% - 54px);object-fit:contain;filter:drop-shadow(0 5px 4px #0005)}
+#selAircraft strong {font-size:clamp(14px,1.2vw,19px);letter-spacing:.05em;margin-top:auto}
+#selAircraft span {font:clamp(10px,.86vw,13px)/1.5 var(--mono);color:#a6b7bc;letter-spacing:.06em}
+#times {grid-template-columns:repeat(4,1fr);gap:5px}
+#times button {height:clamp(57px,7.4vh,82px);font:600 12px var(--mono);display:grid;justify-items:center;align-content:center;gap:5px}
+.launch {border-top:1px solid var(--line);padding-top:clamp(16px,3.2vh,38px);align-items:center}
+.missionCopy {grid-column:span 2}
+.missionHeading {gap:clamp(12px,1.5vw,28px);margin-bottom:9px}
+#missionTitle {font:700 clamp(21px,1.7vw,30px)/1.2 var(--sans);letter-spacing:.03em}
+#brief #openBriefing {color:var(--gold);padding:5px 0;border:none;background:none;font:600 12px var(--mono);gap:3px}
+#brief #openBriefing:hover {text-decoration:underline}
+#bLede {font:400 clamp(14px,1.1vw,18px)/1.5 var(--sans);max-width:85ch;color:#b5c4c9;text-wrap:pretty}
+.launchAction {min-width:0}
+#brief .loadst {font:12px/1.2 var(--mono);letter-spacing:.06em;color:#bbcbcf;gap:8px}
+#brief .loadbar {height:2px;margin:8px 0 13px}
+#loadFill {background:#88d6b9}
+#selectedFlight,#brief.pendingLoad :is(.loadst,.loadbar) {display:none}
+#brief.pendingLoad #selectedFlight {display:block;height:24px;color:#bbcbcf;font:13px/1.2 var(--mono);letter-spacing:.08em;border-bottom:1px solid var(--line);margin-bottom:13px}
+#bStart {display:flex;align-items:center;justify-content:space-between;width:100%;height:clamp(52px,6.8vh,72px);padding:0 7%;font:750 clamp(14px,1.15vw,18px) var(--sans);letter-spacing:.065em;color:#171911;border:none;background:var(--gold);border-radius:3px}
+#bStart::after {content:"→";font:24px/1 var(--sans)}
+#bStart:disabled {cursor:wait;background:#39464a;color:#a2b1b6}
+#bStart:enabled:hover {background:#ffda96}
+#brief dialog {width:min(620px,94%);max-height:90%;background:#121e25;border:1px solid #50636c;color:inherit;padding:clamp(18px,3vw,36px);border-radius:4px;overscroll-behavior:contain}
+#brief dialog::backdrop {background:#030a0ed9;backdrop-filter:blur(5px)}
+#brief dialog form {float:right}
+#brief dialog button[aria-label] {color:#dde8ec;font:24px/1 var(--sans);background:#203039;border:1px solid #41545c;width:34px;height:34px}
+#brief dialog :is(h2,.sec,.tasks,.note,.load) {margin:0 0 16px}
+#brief dialog .eyebrow {font:12px/1.4 var(--mono);letter-spacing:.05em;color:var(--gold);margin:0 40px 10px 0}
+#brief dialog :is(.note,.roe,dd) {font:14px/1.5 var(--sans);max-width:none;color:#c0cfd4}
+#brief .pendingTasks {display:block}
+#brief #bBonus {color:var(--gold)}
+#brief dl {margin-top:24px}
+
+@media(max-width:1100px) {
+  #brief {padding-inline:22px;--gap:16px}
+  .configuration,.launch {grid-template-columns:1fr 1.45fr 1fr}
+  #selScenario span {display:none}
+}
+@media(max-height:690px) {
+  #brief {padding-block:12px}
+  .planner {gap:14px}
+  .plannerHead {padding-bottom:12px}
+  .configuration {min-height:340px}
+  .launch {padding-top:12px}
+  #brief .menuLabel {margin-bottom:9px}
+}
+@media(max-width:840px) {
+  #brief {padding:18px}
+  .planner {gap:20px}
+  .configuration {grid-template-columns:1fr 1.4fr}
+  .configuration .flight {grid-column:1/-1;display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:auto 1fr;column-gap:16px}
+  .flight .menuLabel {grid-row:1}
+  #selAircraft {margin:0;grid-template-columns:1fr 1fr;grid-template-rows:128px}
+  #times {grid-template-columns:1fr 1fr}
+  #times button {height:auto}
+  .cityMap {min-height:220px}
+  #selScenario button {min-height:44px}
+  .launch {grid-template-columns:1fr 200px}
+  .missionCopy {grid-column:auto}
+  #utcClock {display:none}
+  #openControls {margin-left:auto}
+  #selTheatre button {height:44px}
+  .menuLabel span {font-size:11px}
+}
+@media(max-width:620px) {
+  #brief {padding:14px}
+  .mbsLogo {width:min(66vw,220px)}
+  .plannerHead {gap:7px;padding-bottom:12px}
+  #brief #openControls {padding:7px;font-size:10px}
+  #openControls svg {display:none}
+  .configuration,.launch {grid-template-columns:1fr}
+  #selScenario {grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+  #selScenario button {padding:6px 8px;gap:7px;font-size:11px}
+  #selScenario svg {width:18px}
+  #brief .menuLabel {margin-bottom:9px}
+  .configuration .flight {display:flex}
+  #selAircraft {margin-bottom:16px;grid-template-rows:112px}
+  #selAircraft strong {font-size:12px}
+  #selAircraft img {width:80%;left:8%}
+  #selAircraft span {letter-spacing:0}
+  #selAircraft button::after {bottom:auto;top:8px;right:8px}
+  #times {grid-template-columns:repeat(4,1fr)}
+  #times button {height:51px}
+  .missionHeading {flex-wrap:wrap;gap:4px 16px}
+  #missionTitle {font-size:18px}
+  #brief #openBriefing {font-size:11px}
+  #brief dl {grid-template-columns:1fr}
+}

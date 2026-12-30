@@ -1,0 +1,221 @@
+{
+	"vertexFloats": 9,
+	"vertexCount": 129499,
+	"indexCount": 497892,
+	"indexByteOffset": 4661964,
+	"models": [
+		{
+			"name": "covered_car",
+			"vertexStart": 0,
+			"vertexCount": 10722,
+			"indexStart": 0,
+			"indexCount": 37776,
+			"size": [
+				1.788962960243225,
+				1.4111130833625793,
+				4.38025426864624
+			],
+			"thermal": 6
+		},
+		{
+			"name": "old_tyre",
+			"vertexStart": 10722,
+			"vertexCount": 2090,
+			"indexStart": 37776,
+			"indexCount": 8640,
+			"size": [
+				0.6000000238418579,
+				0.6000000238418579,
+				0.16499999910593033
+			],
+			"thermal": 2
+		},
+		{
+			"name": "rusted_wheel_rim_01",
+			"vertexStart": 12812,
+			"vertexCount": 9918,
+			"indexStart": 46416,
+			"indexCount": 49320,
+			"size": [
+				0.40490928292274475,
+				0.404911071062088,
+				0.15003370493650436
+			],
+			"thermal": 4
+		},
+		{
+			"name": "Barrel_01",
+			"vertexStart": 22730,
+			"vertexCount": 2052,
+			"indexStart": 95736,
+			"indexCount": 8046,
+			"size": [
+				0.5630351305007935,
+				0.8800000050105155,
+				0.5630352199077606
+			],
+			"thermal": 5
+		},
+		{
+			"name": "barrel_03",
+			"vertexStart": 24782,
+			"vertexCount": 1126,
+			"indexStart": 103782,
+			"indexCount": 4419,
+			"size": [
+				0.633943498134613,
+				0.9304736243899825,
+				0.6385995149612427
+			],
+			"thermal": 4
+		},
+		{
+			"name": "portable_generator",
+			"vertexStart": 25908,
+			"vertexCount": 24408,
+			"indexStart": 108201,
+			"indexCount": 79257,
+			"size": [
+				0.8183408081531525,
+				0.5769232391612604,
+				0.5640000104904175
+			],
+			"thermal": 5
+		},
+		{
+			"name": "propane_tank",
+			"vertexStart": 50316,
+			"vertexCount": 4461,
+			"indexStart": 187458,
+			"indexCount": 15714,
+			"size": [
+				0.3373616933822632,
+				0.5537950303405523,
+				0.3373616933822632
+			],
+			"thermal": 5
+		},
+		{
+			"name": "small_lpg_tank",
+			"vertexStart": 54777,
+			"vertexCount": 9327,
+			"indexStart": 203172,
+			"indexCount": 45126,
+			"size": [
+				0.4100192189216614,
+				0.6419749736785434,
+				0.4091912806034088
+			],
+			"thermal": 5
+		},
+		{
+			"name": "plastic_crate_01",
+			"vertexStart": 64104,
+			"vertexCount": 21250,
+			"indexStart": 248298,
+			"indexCount": 54960,
+			"size": [
+				0.29800063371658325,
+				0.2641694247722626,
+				0.40800413489341736
+			],
+			"thermal": 6
+		},
+		{
+			"name": "wooden_crate_02",
+			"vertexStart": 85354,
+			"vertexCount": 3719,
+			"indexStart": 303258,
+			"indexCount": 15528,
+			"size": [
+				0.5291009545326233,
+				0.46395455300807953,
+				1.1663258075714111
+			],
+			"thermal": 0
+		},
+		{
+			"name": "metal_trash_can",
+			"vertexStart": 89073,
+			"vertexCount": 9282,
+			"indexStart": 318786,
+			"indexCount": 41880,
+			"size": [
+				1.7780096011549404,
+				0.9061697272554738,
+				0.556289792060852
+			],
+			"thermal": 5
+		},
+		{
+			"name": "trashbag",
+			"vertexStart": 98355,
+			"vertexCount": 2482,
+			"indexStart": 360666,
+			"indexCount": 13446,
+			"size": [
+				0.5280700623989105,
+				0.5749993845820427,
+				0.462893009185791
+			],
+			"thermal": 6
+		},
+		{
+			"name": "plastic_monobloc_chair_01",
+			"vertexStart": 100837,
+			"vertexCount": 3271,
+			"indexStart": 374112,
+			"indexCount": 10068,
+			"size": [
+				0.6418611407279968,
+				0.8798411972820759,
+				0.6275919079780579
+			],
+			"thermal": 6
+		},
+		{
+			"name": "cardboard_box_01",
+			"vertexStart": 104108,
+			"vertexCount": 8757,
+			"indexStart": 384180,
+			"indexCount": 50856,
+			"size": [
+				0.38702359795570374,
+				0.3417995572090149,
+				0.5158704221248627
+			],
+			"thermal": 6
+		},
+		{
+			"name": "old_military_crate",
+			"vertexStart": 112865,
+			"vertexCount": 16634,
+			"indexStart": 435036,
+			"indexCount": 62856,
+			"size": [
+				1.8153856992721558,
+				0.300932839512825,
+				0.9757144382823326
+			],
+			"thermal": 0
+		}
+	],
+	"layers": [
+		"covered_car",
+		"old_tyre",
+		"rusted_wheel_rim_01",
+		"Barrel_01_explosive",
+		"barrel_03",
+		"portable_generator",
+		"propane_tank",
+		"small_lpg_tank",
+		"plastic_crate_01",
+		"wooden_crate_02",
+		"metal_trash_can",
+		"metal_trash_can_rust",
+		"trashbag",
+		"plastic_monobloc_chair_01",
+		"cardboard_box_01",
+		"old_military_crate"
+	]
+}

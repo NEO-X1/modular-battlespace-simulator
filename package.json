@@ -1,0 +1,33 @@
+{
+  "name": "modular-battlespace-simulator",
+  "productName": "Modular Battlespace Simulator",
+  "author": {
+    "name": "NEO X1",
+    "url": "https://www.youtube.com/@NEOX1_11"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NEO-X1/modular-battlespace-simulator.git"
+  },
+  "version": "0.1.0",
+  "description": "A WebGPU simulation game featuring the AH-64 Apache gunner and MQ-9 Reaper sensor operator.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5191 --strictPort",
+    "build": "vite build",
+    "app": "vite build && electron .",
+    "app:dev": "node electron/dev.mjs",
+    "package": "vite build && node electron/package.mjs",
+    "textures": "node tools/fetch-textures.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^44.9.0",
+    "jpeg-js": "^0.4.4",
+    "meshoptimizer": "^1.3.0",
+    "vite": "^8.3.0"
+  },
+  "license": "MIT",
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 144">
+  <title>MBS — Modular Battlespace Simulator</title>
+  <g transform="translate(33 0) skewX(-11)" font-family="Impact, Haettenschweiler, sans-serif" fill="#fff4dc">
+    <text fill="#ffbc32" y="136" font-size="161" textLength="252" lengthAdjust="spacingAndGlyphs">MBS</text>
+    <path fill="#ffbc32" d="M270 8h8v128h-8z"/>
+    <text x="295" y="45" font-size="48" textLength="460" lengthAdjust="spacingAndGlyphs">MODULAR BATTLESPACE</text>
+    <text x="294" y="136" font-size="103" textLength="462" lengthAdjust="spacingAndGlyphs">SIMULATOR</text>
+  </g>
+</svg>

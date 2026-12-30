@@ -1,0 +1,121 @@
+#stationHeader,#stationRail,#restoreStation{display:none}
+#railGrip,#captureFlag{display:none}
+.station #railGrip{display:grid;place-items:center;position:absolute;z-index:3;top:var(--top);bottom:0;right:var(--rail);width:var(--edge);cursor:col-resize;touch-action:none}
+#railGrip::after{content:"";height:45px;width:4px;border-inline:1px solid #77888a}
+#railGrip:is(:hover,:focus-visible)::after{border-color:var(--aqua)}
+#stationWeather{white-space:pre;color:#bfcdcf;font-size:11px}
+.mapDial{position:relative;display:flex;align-items:center;gap:5px;font-size:10px}
+.mapDial input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize}
+.mapDial i{width:23px;height:23px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px #000,0 1px 2px 2px #060a0b;background:radial-gradient(circle,#48555a 35%,#232e30 60%,transparent 61%),repeating-conic-gradient(#536368 0 8deg,#1d2729 9deg 18deg)}
+.mapDial i::after{content:"";display:block;position:absolute;inset:0 0 0 auto;width:23px;background:linear-gradient(#d0fff5,#d0fff5) center 2px/2px 8px no-repeat;transform:rotate(var(--dial,0deg))}
+.mapDial input:focus-visible+i{outline:1px solid var(--aqua);outline-offset:2px}
+#stationHeader #recordFeed::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#df7562;margin-right:6px}
+#stationHeader #recordFeed[aria-pressed=true]{background:#7d3329;color:#fff}
+#stationHeader button:disabled{opacity:.5;cursor:default}
+.recording:not(.station) #captureFlag{display:block;position:absolute;top:8px;left:8px;z-index:3;background:#271717b0;color:#ff997d;padding:5px;font:12px var(--f-hud);pointer-events:none}
+.recording.cockpit #captureFlag{left:auto;right:12px;top:12px}
+.recording.cockpit.focused #captureFlag{top:60px}
+#replay{width:min(90vw,1180px);padding:0;background:#111b1e;color:#e1eeed;border:1px solid #61737b;font:12px var(--f-hud)}
+#replay::backdrop{background:#050909ed}
+#replay header,#replay footer{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:15px}
+#replay button,#replay a{font:inherit;background:#25383d;color:#bbefea;border:1px solid #64848a;padding:7px 12px;cursor:pointer;text-decoration:none}
+#replay video{display:block;width:100%;max-height:72vh;background:black}
+body:not(.cockpit) #view{filter:brightness(var(--monitor,1))}
+@media(max-width:1190px){#stationWeather{display:none}}
+body.station{
+  --rail:clamp(258px,21vw,355px);
+  --top:44px;
+  --bottom:72px;
+  --edge:8px;
+  --aqua:#97e3df;
+  --lit:#adf7b9;
+  --hair:#36444a;
+  --faint:#a1b4bc;
+}
+.station #app{background:linear-gradient(145deg,#273035,#11181c 39%,#1e272c)}
+.station #view{
+  inset:calc(var(--top) + var(--edge)) calc(var(--rail) + var(--edge)) var(--bottom) var(--edge);
+  background:#020504;border-radius:3px;
+  box-shadow:0 0 0 2px #050707,0 0 0 3px #394348,0 4px 6px #000b
+}
+#stationHeader,#stationRail,#restoreStation{font:12px/1.3 var(--f-hud);color:var(--faint)}
+.station #stationHeader{
+  display:flex;align-items:center;gap:15px;position:absolute;inset:0 0 auto;height:var(--top);z-index:2;
+  padding:0 13px;background:linear-gradient(#252f35,#192228);border-bottom:1px solid #030608;box-shadow:0 1px #475057;
+  letter-spacing:.06em
+}
+#stationHeader svg{width:38px;fill:var(--aqua);margin-right:-7px}
+#stationHeader strong{font-size:16px;color:#f4f7f7;letter-spacing:.08em}
+#stationHeader b{color:var(--aqua)}
+.stationDivider{height:20px;width:1px;background:#46545b}
+#stationArea{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stationClock{color:#e6edee;min-width:90px}
+#linkStatus{margin-left:auto;color:var(--lit);white-space:nowrap;font-size:11px}
+#linkStatus::before,#stationRx::before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;background:currentColor;box-shadow:0 0 7px currentColor;border-radius:50%}
+#linkStatus.interrupted{color:var(--amber)}
+.station #stationRail{
+  display:flex;flex-direction:column;gap:6px;position:absolute;right:0;top:var(--top);bottom:0;width:var(--rail);
+  padding:7px 8px 8px 0;z-index:2;overflow:auto;scrollbar-width:thin
+}
+#stationRail section{
+  border:1px solid #03080a;background:#111a1e;box-shadow:inset 0 1px #374449,0 1px #36444a;
+  padding:9px 11px;border-radius:3px;flex:none
+}
+.stationLine,.flightStats{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stationLine strong{color:#e1e8e9;font-size:11px;letter-spacing:.11em;text-transform:uppercase}
+.stationLine span{font-size:10px;letter-spacing:.06em}
+#stationHeader button,#stationRail button:not(#dispatchAction),body #restoreStation{
+  border:1px solid #42535b;color:#bcdbdf;background:#202e34;padding:5px 8px;
+  cursor:pointer;border-radius:2px;font:700 10px/1.2 var(--f-hud);letter-spacing:.06em
+}
+#stationHeader button{padding:7px 10px;white-space:nowrap}
+#stationHeader button:hover,#stationRail button:not(#dispatchAction):hover,body #restoreStation:hover{color:#fff;border-color:#73b3b4;background:#32444b}
+.station #orbitPlot{display:block;width:100%;height:clamp(132px,23vh,288px);margin:7px 0 9px;background:#081317;border:1px solid #283a40}
+.flightStats span{flex:1;border-left:1px solid var(--hair);padding-left:10px;font-size:10px}
+.flightStats span:first-child{border:0;padding-left:0}
+.flightStats b{display:block;color:#c8f5ed;font-size:clamp(14px,1.1vw,18px);padding-top:2px}
+.imagePanel label{display:grid;grid-template-columns:44px 1fr 38px;align-items:center;gap:7px;margin:8px 0;font-size:11px}
+.imagePanel input{appearance:none;width:100%;height:18px;cursor:pointer;margin:0;min-width:0;background:linear-gradient(#050909,#0c1518) center/100% 5px no-repeat,repeating-linear-gradient(to right,#546268 0 1px,transparent 1px 10%) center/100% 10px no-repeat}
+.imagePanel input::-webkit-slider-thumb{appearance:none;width:13px;height:18px;border:1px solid #030609;border-radius:2px;background:linear-gradient(to right,#42545a 35%,#b5f3e9 36% 58%,#43565c 59%);box-shadow:inset 0 1px #95a7aa,0 2px 2px #000}
+.imagePanel output{text-align:right;font-size:12px;color:var(--aqua)}
+.imagePanel .stationLine:last-child{border-top:1px solid var(--hair);padding-top:7px}
+#stationTask:empty,#stationTask:has([hidden]#dispatch){display:none}
+body.station #stationTask #dispatch{position:static;width:auto;box-shadow:none;background:#0c2024}
+#stationRail .messagePanel{display:flex;flex:1 0 100px;flex-direction:column;min-height:0;overflow:hidden}
+#stationRx{margin-left:auto;color:#78888f}
+#stationRx.receiving{color:var(--lit)}
+#stationMeter{width:30px;height:9px;background:linear-gradient(90deg,var(--lit) var(--signal,0px),#364a4b 0);mask:repeating-linear-gradient(90deg,black 0 3px,transparent 3px 5px)}
+.imagePanel :disabled{opacity:.58;cursor:default}
+#stationMessages{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#42575e transparent;margin-top:5px;flex:1}
+#stationMessages p{font-size:11px;line-height:1.45;letter-spacing:.015em;margin:0;padding:7px 5px 7px 0;border-top:1px solid #29363b;color:#9bafb4;overflow-wrap:anywhere}
+#stationMessages p:first-child{color:#e7eff0}
+#stationMessages b{color:var(--aqua);font-size:10px;display:block;margin-bottom:3px}
+#stationMessages time{float:right;color:#8fa7ae;font-size:10px}
+.station #controls{right:var(--rail);height:var(--bottom);display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) 1.45fr;align-items:center;gap:5px;padding:3px 8px 2px}
+.station #controls :is(.row1,.bar){display:contents}
+.station #controls button{
+  min-width:0;width:100%;height:calc(var(--bottom) - 18px);border-radius:4px;
+  background:linear-gradient(#364147,#20292e);border:1px solid #06090a;box-shadow:inset 0 1px #58666b,inset 0 -3px #141b1e,0 1px 2px #0009;
+  color:#e6eff1;font:700 13px var(--f-hud);letter-spacing:.05em;backdrop-filter:none
+}
+.station #controls button:hover{filter:brightness(1.25)}
+.station #controls button:active,#stationRail button:active,#stationHeader button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #000}
+.station #controls button[aria-pressed=true]{color:var(--lit);background:#19372c;box-shadow:inset 0 2px #8ae38f}
+.station #controls button .k,.station #controls button small{color:#afbdc2;font-size:10px}
+.station #controls #bFire{order:1;background:linear-gradient(#724034,#43251f);color:#ffd3af;box-shadow:inset 0 1px #a5715e,inset 0 -3px #261714}
+.station #controls #bFire.hot{background:#c47520;color:white}
+.station #controls #bFire small{color:inherit;letter-spacing:0}
+body.rescue.station #controls #bFire{background:#174247;color:#c0ffff;box-shadow:inset 0 1px #419497,inset 0 -3px #0e2226}
+body.videoOnly #restoreStation{display:block;position:absolute;right:14px;bottom:18px;z-index:3;background:#0a1015cc;padding:10px}
+@media(max-height:760px){
+  body.station{--top:39px;--bottom:63px}
+  #stationRail section{padding:7px 9px}
+  .station #orbitPlot{height:19vh}
+  .imagePanel label{margin:5px 0}
+  #stationRail .messagePanel{flex-basis:94px}
+}
+@media(max-height:690px){
+  .station #orbitPlot{height:108px;margin:4px 0}
+  .station #stationTask #dispatch{padding:6px 9px}
+  .station .imagePanel .stationLine:last-child{padding-top:3px}
+}
