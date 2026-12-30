@@ -100,4 +100,13 @@ To create a Windows desktop build, run `npm run package`. The launcher is `relea
 
 Run `node --test tests/*.test.js` for the tests and `npm run build` for a production build. The app reads converted assets from `public/`. Keep that directory with the source. The original art, conversion cache, previous prototypes, generated builds and installed dependencies are excluded from Git. Keep a separate backup of original assets if you plan to edit or reconvert them.
 
-The [MIT license](LICENSE) covers the project code. Third-party assets retain their own licenses. See [credits and attribution](CREDITS.md) and the notices in `public/`. The maps are derived from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the Open Database License.
+## License
+
+The [MIT license](LICENSE) covers the MBS source code, including original contributions by NEO X1 and [Tidewater](https://github.com/dgreenheck/tidewater) code by DRG Software Solutions LLC. Keep both copyright notices and the MIT permission notice when distributing copies or substantial portions of the code.
+
+Bundled assets have separate terms. See [credits and attribution](CREDITS.md) for sources, changes and license notices.
+
+- **Map data** — [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licensed under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **TEDAC display and pickup models** — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain the creator credits, license link and modification details.
+- **Microsoft Rocketbox characters** — [Microsoft’s MIT notice](public/models/people/LICENSE-Rocketbox.md).
+- **Other artwork, textures and audio** — Check the [asset credits](CREDITS.md) and applicable permissions before reuse. The code license does not grant rights to these files.
