@@ -10,7 +10,7 @@
     "url": "git+https://github.com/NEO-X1/modular-battlespace-simulator.git"
   },
   "version": "0.1.0",
-  "description": "A WebGPU simulation game featuring the AH-64 Apache gunner and MQ-9 Reaper sensor operator.",
+  "description": "Simulator by NEO X1 featuring the AH-64E Apache gunner and MQ-9A Reaper sensor operator. Built with WebGPU.",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5191 --strictPort",

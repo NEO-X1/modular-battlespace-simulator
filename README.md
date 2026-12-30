@@ -2,7 +2,7 @@
 
 # Modular Battlespace Simulator (MBS)
 
-A game by **NEO X1** · [Watch on YouTube @NEOX1_11](https://www.youtube.com/@NEOX1_11) · [Install and play](#install-and-play) · [Your first mission](#your-first-mission)
+Simulator by **NEO X1** · [Watch on YouTube @NEOX1_11](https://www.youtube.com/@NEOX1_11) · [Install and play](#install-and-play) · [Your first mission](#your-first-mission)
 
 Play the same mission from two different seats. In the **AH-64E Apache**, you work the cockpit displays while your pilot banks over the city. In the **MQ-9A Reaper**, you follow the streets from a ground station as the aircraft circles at 15,000 feet.
 
