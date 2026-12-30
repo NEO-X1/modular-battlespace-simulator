@@ -1,6 +1,6 @@
 # Modular Battlespace Simulator credits
 
-**Game development** — NEO X1 · [YouTube @NEOX1_11](https://www.youtube.com/@NEOX1_11)
+**Game development** — NEO X1 · [YouTube @NEOX1_11](https://www.youtube.com/@NEOX1_11) · [Watch MBS gameplay](https://youtu.be/uEYcFmt5ITs)
 
 The project code includes Tidewater engine and city work by dgreenheck. See LICENSE for the MIT notice.
 
